@@ -578,3 +578,9 @@ img { max-width: 100%; display: block; }
 #training .log { background: rgba(17, 20, 28, 0.78); backdrop-filter: blur(1.5px); }
 #training .log th { background: rgba(11, 13, 20, 0.7); }
 .log tr.is-planned .log__result { color: var(--text-3); }
+
+/* 첫 화면 위치 */
+.hero__handles { margin-bottom: 0; }
+.hero__loc { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; color: var(--text-3); }
+.hero__loc svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hero__loc + .hero__cta { margin-top: 32px; }
