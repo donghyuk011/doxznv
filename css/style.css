@@ -584,3 +584,36 @@ img { max-width: 100%; display: block; }
 .hero__loc { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; color: var(--text-3); }
 .hero__loc svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .hero__loc + .hero__cta { margin-top: 32px; }
+
+/* ========== 모바일 정리 (≤ 600px) ========== */
+@media (max-width: 600px) {
+  /* 섹션 간격: 데스크톱 기준 여백이 너무 길어 줄임 */
+  .section { padding: 64px 0; }
+  #projects { padding-bottom: 176px; }
+  .section__title { margin-bottom: 24px; }
+
+  /* 첫 화면 메뉴: 여러 줄로 감기지 않게 한 줄 가로 스크롤 */
+  .hero { padding-top: 24px; padding-bottom: 48px; }
+  .hero__nav { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; font-size: 13px; }
+  .hero__nav-list { flex-wrap: nowrap; gap: 16px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+  .hero__nav-list::-webkit-scrollbar { display: none; }
+  .hero__nav-list a { white-space: nowrap; }
+
+  /* 배경 로그: 글자 뒤에서 읽기를 방해하지 않게 더 옅게 */
+  .hero__log { opacity: 0.22; }
+  .section > .bg-log { opacity: 0.1; }
+  .bg-viz { opacity: 0.18; }
+
+  /* HTTP 창: 긴 줄이 잘리지 않고 줄바꿈 */
+  .http { font-size: 11.5px; }
+  .http__pane { padding: 14px 16px 16px; }
+  .http pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
+
+  /* About 터미널 */
+  .about__term { font-size: 12px; }
+
+  /* Contact 외부 링크: 2×2로 가지런하게 */
+  .contact__links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+  .contact__links a { font-size: 22px; }
+  .about__side .contact__links { grid-template-columns: 1fr; }
+}
