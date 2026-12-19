@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김동혁 | 웹 해킹 · 네트워킹</title>
+  <meta name="description" content="웹 해킹과 네트워킹을 공부하는 김동혁의 소개와 대회 이력" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main>
+    <!-- ===== Hero ===== -->
+    <section id="hero" class="hero">
+      <div class="bg-log hero__log" data-theme="recon" aria-hidden="true"></div>
+      <nav class="hero__nav container" aria-label="섹션 이동">
+        <span class="hero__nav-prompt"><span class="hero__nav-path">~/김동혁</span> <span class="hero__nav-sign">$</span> ls</span>
+        <ul class="hero__nav-list">
+          <li><a href="#about">about<span>/</span></a></li>
+          <li><a href="#skills">skills<span>/</span></a></li>
+          <li><a href="#projects">projects<span>/</span></a></li>
+          <li><a href="#ctf">competitions<span>/</span></a></li>
+          <li><a href="#training">training<span>/</span></a></li>
+          <li><a href="#contact">contact<span>/</span></a></li>
+        </ul>
+      </nav>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="prompt">$ whoami</p>
+          <h1 class="hero__title">김동혁</h1>
+          <p class="hero__desc hero__handles">
+            <a href="https://github.com/donghyuk011" target="_blank" rel="noopener">@donghyuk011</a>
+            <span class="hero__sep" aria-hidden="true">/</span>
+            <a href="https://www.instagram.com/doxznv/" target="_blank" rel="noopener">@doxznv</a>
+          </p>
+          <div class="hero__cta">
+            <a href="#ctf" class="btn btn--primary">대회 이력 보기</a>
+            <a href="#contact" class="btn btn--secondary">연락하기</a>
+          </div>
+        </div>
+
+        <!-- Moment: 자기소개가 곧 HTTP 응답인 창 -->
+        <figure class="http" aria-label="자기소개를 HTTP 요청과 응답으로 표현한 창">
+          <div class="http__bar">
+            <span class="http__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="http__file">about.http</span>
+          </div>
+          <div class="http__pane">
+            <span class="http__label">Request</span>
+<pre><code><span class="t-method">GET</span> /about HTTP/1.1
+<span class="t-key">Host:</span> 127.0.0.1
+<span class="t-key">Accept:</span> application/json</code></pre>
+          </div>
+          <div class="http__pane">
+            <span class="http__label">Response <span class="http__time">· 38 ms</span></span>
+<pre><code>HTTP/1.1 <span class="t-status">200 OK</span>
+<span class="t-key">Content-Type:</span> application/json; charset=utf-8
+
+{
+  <span class="t-key">"name"</span>: <span class="t-str">"김동혁"</span>,
+  <span class="t-key">"focus"</span>: [<span class="t-str">"web hacking"</span>, <span class="t-str">"networking"</span>],
+  <span class="t-key">"ctf"</span>: <span class="t-num">3</span>
+}</code></pre>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+      <canvas class="bg-viz" data-viz="fingerprint" aria-hidden="true"></canvas>
+      <div class="container">
+        <p class="prompt">$ cat about.txt</p>
+        <h2 class="section__title">About</h2>
+        <div class="about">
+          <div class="about__text">
+            <div class="about__term" aria-label="터미널">
+              <p class="about__term-login">Last login: <span data-last-login>Sat Dec 19 21:07:58</span> on ttys000</p>
+              <p><span class="about__term-host">donghyuk011@donghyuk011ui-MacBookPro</span> ~ % <span class="about__term-caret" aria-hidden="true"></span></p>
+            </div>
+          </div>
+          <!-- 사진을 넣고 싶다면: <img class="about__photo" src="assets/images/profile.jpg" alt="김동혁" /> -->
+          <div class="about__side">
+            <dl class="facts">
+              <div><dt>School</dt><dd>Sunrin Internet High School <span class="facts__meta">121st</span></dd></div>
+              <div><dt>Club</dt><dd>TeamLog <span class="facts__meta">14th</span></dd></div>
+              <div><dt>Field</dt><dd>웹 해킹, 네트워킹</dd></div>
+            </dl>
+            <ul class="contact__links">
+              <li>
+                <a href="#ctf">
+                  Competitions
+                  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="section">
+      <div class="bg-log" data-theme="tools" aria-hidden="true"></div>
+      <div class="container">
+        <p class="prompt">$ ls skills/</p>
+        <h2 class="section__title">Skills</h2>
+        <div class="skills">
+          <div class="skills__group">
+            <h3>웹 해킹</h3>
+            <ul class="tags">
+              <li>SQL Injection</li>
+              <li>XSS</li>
+              <li>CSRF</li>
+              <li>SSRF</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <h3>네트워킹</h3>
+            <ul class="tags">
+              <li>패킷 분석</li>
+              <li>라우팅</li>
+              <li>스위칭</li>
+              <li>서브넷팅</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <h3>도구</h3>
+            <ul class="tags">
+              <li>Burp Suite</li>
+              <li>Wireshark</li>
+              <li>Linux</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section">
+      <canvas class="bg-viz" data-viz="gitgraph" aria-hidden="true"></canvas>
+      <div class="container">
+        <p class="prompt">$ ls projects/</p>
+        <h2 class="section__title">Projects</h2>
+        <div class="projects" id="project-list">
+          <!-- js/main.js 의 projects 배열로 렌더링됩니다 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTF ===== -->
+    <section id="ctf" class="section">
+      <canvas class="bg-viz" data-viz="scoreboard" aria-hidden="true"></canvas>
+      <div class="container">
+        <p class="prompt">$ cat competitions.log</p>
+        <h2 class="section__title">Competitions</h2>
+        <table class="log">
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">연도</th><th scope="col">대회</th><th scope="col">팀</th><th scope="col">결과</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="log__no">1</td><td class="log__year">2026</td>
+              <td class="log__name">JBU CTF 2026</td><td class="log__team">09김동혁</td>
+              <td class="log__result">참가</td>
+            </tr>
+            <tr>
+              <td class="log__no">2</td><td class="log__year">2026</td>
+              <td class="log__name">WhiteHat Contest CTF</td><td class="log__team">덜컹덜컹달려간다</td>
+              <td class="log__result">참가</td>
+            </tr>
+            <tr class="is-award">
+              <td class="log__no">3</td><td class="log__year">2026</td>
+              <td class="log__name">선린인터넷고 네트워킹캠프</td><td class="log__team">동혁이는민후둘이싫어요</td>
+              <td class="log__result">동상</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="training" class="section">
+      <div class="bg-log" data-theme="install" aria-hidden="true"></div>
+      <div class="container">
+        <p class="prompt">$ cat training.log</p>
+        <h2 class="section__title">Training</h2>
+        <table class="log">
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">연도</th><th scope="col">과정</th><th scope="col">기관</th><th scope="col">상태</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="log__no">1</td><td class="log__year">2026</td>
+              <td class="log__name">해킹 심화 (웹) 소수전공</td><td class="log__team">선린인터넷고등학교</td>
+              <td class="log__result">수료</td>
+            </tr>
+            <tr class="is-planned">
+              <td class="log__no">2</td><td class="log__year">2027</td>
+              <td class="log__name">AI 보안 분석 소수전공 5기</td><td class="log__team">선린인터넷고등학교</td>
+              <td class="log__result">예정</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section">
+      <canvas class="bg-viz" data-viz="signal" aria-hidden="true"></canvas>
+      <div class="container contact">
+        <div>
+          <p class="prompt">$ cat contact.txt</p>
+          <h2 class="section__title">Contact</h2>
+          <p class="contact__desc">CTF 팀 제안이나 궁금한 점이 있다면 편한 곳으로 연락 주세요.</p>
+        </div>
+        <div class="contact__body">
+          <dl class="contact__ids">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:gimd50236@gmail.com">gimd50236@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Discord</dt>
+              <dd>
+                <button type="button" class="copy" data-copy="doxznv" aria-label="디스코드 아이디 doxznv 복사">
+                  doxznv<span class="copy__hint" aria-live="polite">복사</span>
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd><a href="https://www.instagram.com/doxznv/" target="_blank" rel="noopener">@doxznv</a></dd>
+            </div>
+          </dl>
+
+          <ul class="contact__links">
+            <li>
+              <a href="https://velog.io/@dmxoo/posts" target="_blank" rel="noopener">
+                Blog
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/donghyuk011" target="_blank" rel="noopener">
+                GitHub
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/%EB%8F%99%ED%98%81-undefined-b05781455/" target="_blank" rel="noopener">
+                LinkedIn
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://bgp.beetree.cc/profile/doowhp" target="_blank" rel="noopener">
+                BeeGP
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> 김동혁</p>
+      <a href="#hero" class="footer__top">cd ~ <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/bg-log.js"></script>
+  <script src="js/bg-visuals.js"></script>
+</body>
+</html>
