@@ -335,7 +335,10 @@ img { max-width: 100%; display: block; }
 /* Contact */
 .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
 .contact .section__title { margin-bottom: 16px; }
-.contact__desc { color: var(--text-2); }
+.contact__term { font-family: var(--mono); font-size: 14px; line-height: 1.7; color: var(--text); }
+.contact__term p { margin: 0; }
+.contact__term-out { color: var(--text-2); }
+.contact__term-sign, .contact__term-ok { color: var(--sec, var(--accent)); }
 .contact__body { display: flex; flex-direction: column; gap: 40px; }
 
 /* 계정 ID: 라벨 | 값 한 줄씩 */
