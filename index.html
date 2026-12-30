@@ -112,6 +112,25 @@ footer{padding:32px 0;color:var(--sub);font-size:13px;text-align:center}
 .post h3{margin-top:8px}
 @media(max-width:900px){.posts{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.posts{grid-template-columns:1fr}.sim{padding:12px}.sim text{font-size:17px}.sim text.s,.sim text.edge{font-size:14px}}
+.map{position:relative;padding-bottom:56px;margin-top:32px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/24px 24px}
+.map svg{display:block;width:100%;height:440px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.map.zoomed svg{cursor:grab}
+.map.deep svg{touch-action:none}
+.map .cable{stroke:rgba(255,255,255,.34);stroke-width:1.5}
+.map .light{fill:#4ade80}
+.map .body{fill:#1b2440;stroke:#8d9bff;stroke-width:1.6;stroke-linejoin:round}
+.map .mark{fill:none;stroke:#e8ebff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.map text{fill:#c9cdd6;font-size:13px;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.map .port{fill:var(--sub);font-size:10px}
+.map .unit{cursor:move}
+.map .hub text{fill:#fff;font-weight:700;font-size:15px}
+.map .hub:hover .body,.map .hub:focus-visible .body{fill:#2f3b7a}
+.map .packet{fill:#ffd166;stroke:#08090a;stroke-width:1.2;pointer-events:none}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.zoom button{font:inherit;font-size:14px;min-width:36px;height:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:var(--panel);color:var(--text);cursor:pointer}
+.zoom button:disabled{opacity:.35;cursor:default}
+.maphint{font-size:12px;color:var(--sub);margin-top:10px}
+@media(max-width:600px){.map svg{height:380px}}
 </style>
 </head>
 <body>
@@ -191,11 +210,16 @@ footer{padding:32px 0;color:var(--sub);font-size:13px;text-align:center}
 
 <section id="skills"><div class="wrap">
   <h2>기술</h2>
-  <div class="grid">
-    <div class="card"><h3>웹 해킹</h3><p>SQL Injection · XSS · CSRF · SSRF</p></div>
-    <div class="card"><h3>네트워킹</h3><p>패킷 분석 · 라우팅 · 스위칭 · 서브넷팅</p></div>
-    <div class="card"><h3>도구</h3><p>Burp Suite · Wireshark · Linux</p></div>
+  <div class="map" id="map">
+    <svg id="mapsvg" role="group" aria-label="기술 지도"></svg>
+    <div class="zoom">
+      <button type="button" data-zoom="in" aria-label="확대">+</button>
+      <button type="button" data-zoom="out" aria-label="축소">−</button>
+      <button type="button" data-zoom="reset">전체</button>
+    </div>
   </div>
+  <p class="maphint">장비는 끌어서 옮기고, 스위치를 누르면 확대돼요.</p>
+  <ul class="sr" aria-label="기술 목록"><li>Web Hacking: SQL Injection, XSS, CSRF, SSRF</li><li>Networking: 패킷 분석, 라우팅, 스위칭, 서브넷팅</li><li>Tools: Burp Suite, Wireshark, Linux</li></ul>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
@@ -404,6 +428,163 @@ resize();onScroll();tick();
     set('server','','정상');set('prom','');set('graf','');set('fix','','대기');say('서버가 정상 동작 중입니다.',-1);
     busy=false;btn.disabled=false;
   };
+})();
+
+// skills map drawn like a Packet Tracer workspace: loose placement, straight cables, draggable devices
+(function(){
+  const box=document.getElementById('map'),svg=document.getElementById('mapsvg'),NS='http://www.w3.org/2000/svg';
+  const W=960,H=520;
+  // id, device type, label, x, y
+  const devices=[
+    ['net0','cloud','Internet',95,85],['r0','router','doxznv',285,155],
+    ['web','switch','Web Hacking',235,300],['nw','switch','Networking',545,135],['tool','switch','Tools',650,335],
+    ['sqli','pc','SQL Injection',75,230],['xss','laptop','XSS',85,405],['csrf','pc','CSRF',245,450],['ssrf','server','SSRF',405,385],
+    ['pkt','laptop','패킷 분석',430,45],['rt','pc','라우팅',690,55],['sw','pc','스위칭',870,145],['sub','server','서브넷팅',745,215],
+    ['burp','laptop','Burp Suite',525,440],['wire','pc','Wireshark',735,465],['linux','server','Linux',875,355]
+  ];
+  const cables=[
+    ['net0','r0','','Gi0/0'],['r0','web','Gi0/1','Gi0/1'],['r0','nw','Gi0/2','Gi0/1'],['nw','tool','Gi0/2','Gi0/1'],
+    ['web','sqli'],['web','xss'],['web','csrf'],['web','ssrf'],['nw','pkt'],['nw','rt'],['nw','sw'],['nw','sub'],
+    ['tool','burp'],['tool','wire'],['tool','linux']
+  ];
+  const ICON={
+    cloud:[['body','M-32 13a13 13 0 0 1 2-26a20 20 0 0 1 37-5a16 16 0 0 1 18 16a9 9 0 0 1-4 15z']],
+    router:[['body','M-25-8v16c0 6 11 11 25 11s25-5 25-11V-8'],['body','M-25-8a25 11 0 1 0 50 0a25 11 0 1 0-50 0z'],['mark','M-13-8h8M5-8h8M-8-11l3 3-3 3M8-11l-3 3 3 3M0-16v5M0-5v5']],
+    switch:[['body','M-27-6l9-10h45v18l-9 10z'],['body','M-27-6h45v18h-45z'],['body','M18-6l9-10v18l-9 10z'],['mark','M-19 0h24l-4-3M9 7h-24l4 3']],
+    pc:[['body','M-17-17h34v24h-34z'],['body','M-21 13h42v6h-42z'],['mark','M0 7v6']],
+    laptop:[['body','M-17-13h34v22h-34z'],['body','M-23 9h46l-3 7h-40z']],
+    server:[['body','M-12-20h24v39h-24z'],['mark','M-6-13h12M-6-7h12M-6 12h.1']]
+  };
+  const el=(tag,attrs,parent=svg)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);parent.append(n);return n};
+  const byId={},links=[];
+  let z=1,cx=W/2,cy=H/2,base={w:W,h:H},home=1,sized=0,anim=0,moved=false,drag=null;
+
+  cables.forEach(([a,b,pa,pb])=>{
+    const g=el('g',{});
+    links.push({a,b,line:el('line',{class:'cable'},g),lights:[el('path',{class:'light'},g),el('path',{class:'light'},g)],
+      ports:[pa,pb].map(t=>{if(!t)return null;const n=el('text',{class:'port'},g);n.textContent=t;return n})});
+  });
+  const packetLayer=el('g',{});
+  devices.forEach(([id,type,label,x,y])=>{
+    const hub=type==='switch',g=el('g',{class:hub?'unit hub':'unit'});
+    el('rect',{x:-30,y:-24,width:60,height:50,fill:'transparent'},g);
+    ICON[type].forEach(([cls,d])=>el('path',{class:cls,d},g));
+    el('text',{y:36},g).textContent=label;
+    const n=byId[id]={id,g,x,y,x0:x,y0:y,label};
+    g.addEventListener('pointerdown',()=>{drag=n});
+    // a finger on a device drags it instead of scrolling the page
+    g.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+    g.addEventListener('pointerup',()=>{if(hub&&!moved)focusOn(id)});
+    if(hub){
+      g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',label+' 확대');
+      g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusOn(id)}});
+    }
+  });
+  function place(){
+    Object.values(byId).forEach(n=>n.g.setAttribute('transform',`translate(${n.x} ${n.y})`));
+    links.forEach(l=>{
+      const a=byId[l.a],b=byId[l.b],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
+      l.line.setAttribute('x1',a.x);l.line.setAttribute('y1',a.y);l.line.setAttribute('x2',b.x);l.line.setAttribute('y2',b.y);
+      [[a,ux,uy],[b,-ux,-uy]].forEach(([n,vx,vy],i)=>{
+        // green link light: a small triangle pointing along the cable
+        const d=Math.min(40,len*.3),x=n.x+vx*d,y=n.y+vy*d;
+        l.lights[i].setAttribute('d',`M${x+vx*5} ${y+vy*5}L${x-vx*3-vy*4} ${y-vy*3+vx*4}L${x-vx*3+vy*4} ${y-vy*3-vx*4}z`);
+        if(l.ports[i]){l.ports[i].setAttribute('x',n.x+vx*62-vy*11);l.ports[i].setAttribute('y',n.y+vy*62+vx*11+3)}
+      });
+    });
+  }
+  function apply(){
+    const vw=base.w/z,vh=base.h/z;
+    const clampAxis=(c,view,full)=>view>=full?full/2:Math.min(full-view/2,Math.max(view/2,c));
+    cx=clampAxis(cx,vw,W);cy=clampAxis(cy,vh,H);
+    svg.setAttribute('viewBox',`${cx-vw/2} ${cy-vh/2} ${vw} ${vh}`);
+    box.classList.toggle('zoomed',z>1.01);
+    box.classList.toggle('deep',z>home*1.05);
+    box.querySelector('[data-zoom=in]').disabled=z>=5;
+    box.querySelector('[data-zoom=out]').disabled=z<=1;
+  }
+  function fit(){
+    const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;
+    const scale=Math.min(w/W,h/H);
+    base={w:w/scale,h:h/scale};
+    // a narrow screen starts large enough to read and is panned around
+    if(w!==sized){sized=w;home=Math.min(5,Math.max(1,.72/scale));z=home;cx=W*.4;cy=H/2}
+    apply();
+  }
+  const limit=v=>Math.min(5,Math.max(1,v));
+  function go(tz,tx,ty){
+    cancelAnimationFrame(anim);
+    const z0=z,x0=cx,y0=cy,t0=performance.now();tz=limit(tz);
+    (function frame(now){
+      const t=calm?1:Math.min(1,Math.max(0,(now-t0)/350)),e=t*t*(3-2*t);
+      z=z0+(tz-z0)*e;cx=x0+(tx-x0)*e;cy=y0+(ty-y0)*e;apply();
+      if(t<1)anim=requestAnimationFrame(frame);
+    })(t0);
+  }
+  // fit a switch and everything plugged into it
+  function focusOn(id){
+    const ids=[id,...cables.filter(c=>c[0]===id&&byId[c[1]].g.getAttribute('class')==='unit').map(c=>c[1])];
+    const xs=ids.map(i=>byId[i].x),ys=ids.map(i=>byId[i].y);
+    const x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-40,y1=Math.max(...ys)+55;
+    go(Math.min(base.w/(x1-x0),base.h/(y1-y0)),(x0+x1)/2,(y0+y1)/2);
+  }
+  function zoomAt(tz,px,py){
+    cancelAnimationFrame(anim);
+    const r=svg.getBoundingClientRect(),fx=(px-r.left)/r.width-.5,fy=(py-r.top)/r.height-.5;
+    const mx=cx+fx*base.w/z,my=cy+fy*base.h/z;
+    z=limit(tz);cx=mx-fx*base.w/z;cy=my-fy*base.h/z;apply();
+  }
+  box.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.zoom;
+    if(k!=='reset')return go(k==='in'?z*1.5:z/1.5,cx,cy);
+    Object.values(byId).forEach(n=>{n.x=n.x0;n.y=n.y0});place();go(1,W/2,H/2);
+  });
+  // a plain wheel keeps scrolling the page; trackpad pinch and ctrl/cmd + wheel zoom
+  svg.addEventListener('wheel',e=>{
+    if(!e.ctrlKey&&!e.metaKey)return;
+    e.preventDefault();zoomAt(z*Math.exp(-e.deltaY*.01),e.clientX,e.clientY);
+  },{passive:false});
+  const fingers=new Map();let travel=0;
+  const spread=()=>{const [a,b]=[...fingers.values()];return {d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+  svg.addEventListener('pointerdown',e=>{if(!fingers.size){moved=false;travel=0}fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+  addEventListener('pointermove',e=>{
+    const f=fingers.get(e.pointerId);if(!f)return;
+    const dx=e.clientX-f.x,dy=e.clientY-f.y,before=fingers.size===2?spread():null;
+    f.x=e.clientX;f.y=e.clientY;
+    travel+=Math.abs(dx)+Math.abs(dy);if(travel>6)moved=true;
+    if(before){drag=null;const after=spread();moved=true;if(before.d)zoomAt(z*after.d/before.d,after.x,after.y);return}
+    if(!moved)return;
+    cancelAnimationFrame(anim);
+    const unit=base.w/z/svg.clientWidth;
+    if(drag){
+      drag.x=Math.min(W-30,Math.max(30,drag.x+dx*unit));drag.y=Math.min(H-40,Math.max(24,drag.y+dy*unit));place();
+    }else if(z>1.01){cx-=dx*unit;cy-=dy*unit;apply()}
+  });
+  ['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{fingers.delete(e.pointerId);drag=null}));
+
+  // like simulation mode: now and then an envelope travels from the router down to a host
+  let visible=false,sending=false;
+  new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(svg);
+  async function hop(mail,from,to){
+    const t0=performance.now();
+    await new Promise(done=>(function frame(now){
+      const t=Math.min(1,Math.max(0,(now-t0)/550)),a=byId[from],b=byId[to];
+      mail.setAttribute('transform',`translate(${a.x+(b.x-a.x)*t} ${a.y+(b.y-a.y)*t})`);
+      t<1?requestAnimationFrame(frame):done();
+    })(t0));
+  }
+  setInterval(async()=>{
+    if(!visible||sending||calm||document.hidden)return;
+    sending=true;
+    const hosts=cables.filter(c=>['web','nw','tool'].includes(c[0])&&!['web','nw','tool'].includes(c[1]));
+    const [sw,host]=hosts[Math.floor(Math.random()*hosts.length)];
+    const route={web:['r0','web'],nw:['r0','nw'],tool:['r0','nw','tool']}[sw].concat(host);
+    const mail=el('path',{class:'packet',d:'M-9-6h18v12h-18zM-9-6l9 7 9-7'},packetLayer);
+    for(let i=1;i<route.length;i++)await hop(mail,route[i-1],route[i]);
+    mail.remove();sending=false;
+  },1800);
+  place();
+  new ResizeObserver(fit).observe(svg);
 })();
 </script>
 <noscript><style>.career{height:auto}.pin{position:static;height:auto}.pin canvas,.dots,.detail{display:none}.titlebox{height:auto}.title{position:static}.pin .sr{position:static;width:auto;height:auto;clip-path:none;white-space:normal;list-style:none;padding:0 24px 48px;max-width:1040px;margin:0 auto}</style></noscript>
