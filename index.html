@@ -1,298 +1,411 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>doxznv</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226a" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261226a" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261226a" />
-  <meta name="description" content="웹 해킹과 네트워킹을 공부하는 김동혁의 소개와 대회 이력" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=20261226a" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김동혁 (@doxznv) — Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="김동혁의 포트폴리오. Web Hacking, Networking.">
+<style>
+:root{--bg:#08090a;--panel:#0f1113;--line:rgba(255,255,255,.08);--text:#f4f5f6;--sub:#8a8f98;--accent:#7c8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo',sans-serif;line-height:1.6;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(8,9,10,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:14px;gap:12px}
+header nav{display:flex;gap:20px;color:var(--sub)}
+header nav a:hover{color:var(--text)}
+.hero{text-align:center;padding:120px 0 100px;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 55% at 50% 35%,rgba(124,140,255,.18),transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.eyebrow{color:var(--sub);font-size:14px}
+h1{font-size:clamp(56px,12vw,112px);letter-spacing:-.05em;line-height:1.1;margin:12px 0;background:linear-gradient(#fff 40%,#8d93a5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:99px;padding:10px 22px;font-size:14px;background:var(--panel)}
+.btn.p{background:var(--text);color:#000;border-color:var(--text)}
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4.5vw,42px);letter-spacing:-.035em;line-height:1.25}
+
+#career{padding:0}
+section{scroll-margin-top:56px}
+#contact{text-align:center}
+.career{height:calc(100vh + 6 * 60vh);position:relative}
+.pin{position:sticky;top:56px;height:calc(100vh - 56px);overflow:hidden}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.titlebox{position:relative;height:0;pointer-events:none}
+.title .desc{color:var(--sub);margin-top:8px}
+.title{position:absolute;left:24px;top:32px;transform-origin:0 0;white-space:nowrap}
+.detail{position:absolute;width:min(440px,calc(100% - 40px));pointer-events:none;opacity:0;text-shadow:0 0 12px #08090a,0 0 24px #08090a,0 0 40px #08090a}
+.floor-label{color:var(--accent);font-size:14px;font-weight:600}
+.detail h3{font-size:clamp(24px,3.4vw,40px);letter-spacing:-.035em;line-height:1.3;margin:8px 0 6px}
+.detail p{color:#b4b8c0;margin-bottom:16px}
+.tag{display:inline-block;font-size:13px;border:1px solid rgba(255,255,255,.2);background:var(--bg);border-radius:99px;padding:3px 14px;color:var(--sub);text-shadow:none}
+.tag.win{color:#0b0c0e;background:#fff;border-color:#fff;font-weight:700}
+.dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(320px,80%);display:flex;gap:6px}
+.dots button{flex:1;height:24px;border:0;background:none;cursor:pointer;position:relative}
+.dots button:before{content:"";position:absolute;left:0;right:0;top:10px;height:3px;border-radius:3px;background:rgba(255,255,255,.14)}
+.dots button[aria-current=true]:before{background:var(--accent)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px}
+.card p{color:var(--sub);font-size:14px;margin-top:8px}
+.project{margin-top:32px;padding:36px}
+.project h3{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em;line-height:1.4}
+.card .summary{font-size:15px;max-width:44em;margin-top:12px;color:#b4b8c0}
+.flow{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
+.flow li{counter-increment:step;border-top:1px solid rgba(124,140,255,.45);padding-top:14px}
+.flow b{display:block;font-size:15px}
+.flow b:before{content:"0" counter(step);color:var(--accent);font-size:12px;margin-right:8px}
+.flow span{display:block;color:var(--sub);font-size:13px;margin-top:4px}
+.stack{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.stack li{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 12px;color:var(--sub)}
+footer{padding:32px 0;color:var(--sub);font-size:13px;text-align:center}
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr;gap:14px}
+ .project{padding:24px}
+ header nav{gap:12px;font-size:13px}
+ header b{display:none}
+ .hero{padding:80px 0 64px}
+}
+.enc{color:var(--accent);-webkit-text-fill-color:var(--accent);font-family:ui-monospace,Menlo,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.handle{font-size:clamp(18px,2.4vw,22px);color:var(--sub);margin-bottom:16px}
+.handle a:hover{color:var(--text)}
+.fields{list-style:none;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.fields li{font-size:14px;border:1px solid rgba(124,140,255,.45);background:rgba(124,140,255,.1);border-radius:99px;padding:4px 16px}
+.outlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:20px 56px;margin-top:36px}
+.outlinks a{font-size:clamp(20px,3vw,28px);font-weight:500;display:inline-flex;align-items:center;gap:14px}
+.outlinks span{color:var(--sub);font-size:.85em;transition:transform .2s,color .2s}
+.outlinks a:hover span{color:var(--text);transform:translate(3px,-3px)}
+.direct{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:40px;font-size:14px;color:var(--sub)}
+.direct a:hover{color:var(--text)}
+.place{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--sub);font-size:15px;margin:-16px 0 32px}
+.place svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sim{margin-top:32px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:20px}
+.sim svg{display:block;width:100%;max-width:560px;margin:0 auto}
+.sim path{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.5;stroke-dasharray:4 5}
+.sim text{text-anchor:middle;fill:var(--text);font-size:14px;font-weight:600}
+.sim text.s,.sim text.edge{fill:var(--sub);font-size:11px;font-weight:400}
+.node rect{fill:var(--panel);stroke:rgba(255,255,255,.18);transition:stroke .25s,fill .25s}
+.node.on rect{stroke:var(--accent);fill:#1a1e44}
+.node.bad rect{stroke:#ff6b6b;fill:#321619}
+.node.good rect{stroke:#4ade80;fill:#10291b}
+.simbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin-top:16px}
+.simbar button{color:var(--text);font-family:inherit;cursor:pointer;border-color:rgba(255,255,255,.2)}
+.simbar button:disabled{opacity:.45;cursor:default}
+.card .note{font-size:12px;text-align:center}
+.card .simbar p{margin:0}
+.flow li{transition:border-color .25s}
+.flow li.now{border-top-color:#fff}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.head a{font-size:14px;color:var(--sub)}
+.head a:hover{color:var(--text)}
+.posts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.post{transition:border-color .2s,transform .2s}
+.post:hover{border-color:rgba(124,140,255,.6);transform:translateY(-3px)}
+.post small{color:var(--accent);font-size:12px}
+.post h3{margin-top:8px}
+@media(max-width:900px){.posts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.posts{grid-template-columns:1fr}.sim{padding:12px}.sim text{font-size:17px}.sim text.s,.sim text.edge{font-size:14px}}
+</style>
 </head>
 <body>
-  <main>
-    <!-- ===== Hero ===== -->
-    <section id="hero" class="hero">
-      <div class="bg-log hero__log" data-theme="recon" aria-hidden="true"></div>
-      <nav class="hero__nav container" aria-label="섹션 이동">
-        <span class="hero__nav-prompt"><span class="hero__nav-path">~/김동혁</span> <span class="hero__nav-sign">$</span> ls</span>
-        <ul class="hero__nav-list">
-          <li><a href="#about">about<span>/</span></a></li>
-          <li><a href="#skills">skills<span>/</span></a></li>
-          <li><a href="#projects">projects<span>/</span></a></li>
-          <li><a href="#ctf">competitions<span>/</span></a></li>
-          <li><a href="#training">training<span>/</span></a></li>
-          <li><a href="#contact">contact<span>/</span></a></li>
-        </ul>
-      </nav>
-      <div class="container hero__inner">
-        <div class="hero__text">
-          <p class="prompt">$ whoami</p>
-          <h1 class="hero__title">김동혁</h1>
-          <p class="hero__desc hero__handles">
-            <a href="https://github.com/donghyuk011" target="_blank" rel="noopener">@donghyuk011</a>
-            <span class="hero__sep" aria-hidden="true">/</span>
-            <a href="https://www.instagram.com/doxznv/" target="_blank" rel="noopener">@doxznv</a>
-          </p>
-          <p class="hero__loc">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.5s-5-5.2-5-9a5 5 0 0 1 10 0c0 3.8-5 9-5 9Z" /><circle cx="12" cy="8.5" r="1.8" /><path d="M8 16.3c-2.4.4-4 1.2-4 2.2 0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5c0-1-1.6-1.8-4-2.2" /></svg>
-            Seoul, KR
-          </p>
-          <div class="hero__cta">
-            <a href="#ctf" class="btn btn--primary">대회 이력 보기</a>
-            <a href="#contact" class="btn btn--secondary">연락하기</a>
-          </div>
-        </div>
+<header><div class="wrap"><b>김동혁</b><nav><a href="#career">경력</a><a href="#projects">프로젝트</a><a href="#writing">기록</a><a href="#skills">기술</a><a href="#contact">연락</a></nav></div></header>
 
-        <!-- Moment: 자기소개가 곧 HTTP 응답인 창 -->
-        <figure class="http" aria-label="자기소개를 HTTP 요청과 응답으로 표현한 창">
-          <div class="http__bar">
-            <span class="http__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="http__file">about.http</span>
-          </div>
-          <div class="http__pane">
-            <span class="http__label">Request</span>
-<pre><code><span class="t-method">GET</span> /about HTTP/1.1
-<span class="t-key">Host:</span> 127.0.0.1
-<span class="t-key">Accept:</span> application/json</code></pre>
-          </div>
-          <div class="http__pane">
-            <span class="http__label">Response <span class="http__time">· 38 ms</span></span>
-<pre><code>HTTP/1.1 <span class="t-status">200 OK</span>
-<span class="t-key">Content-Type:</span> application/json; charset=utf-8
+<div class="hero wrap">
+  <div class="eyebrow">선린인터넷고등학교 정보보호과 121기 · TeamLog 14th</div>
+  <h1>김동혁</h1>
+  <p class="handle"><a href="https://www.instagram.com/doxznv/" target="_blank" rel="noopener">@doxznv</a></p>
+  <ul class="fields" aria-label="분야"><li>Web Hacking</li><li>Networking</li></ul>
+  <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17s-6-5.2-6-9.5a6 6 0 0 1 12 0C18 11.800 12 17 12 17z"/><circle cx="12" cy="7.5" r="2.2"/><path d="M7 17.5c-2.400.5-4 1.300-4 2.300C3 21 7 22 12 22s9-1 9-2.2c0-1-1.600-1.800-4-2.300"/></svg>Seoul, KR</p>
+  <div class="btns"><a class="btn p" href="#career">경력 보기</a><a class="btn" href="https://github.com/donghyuk011" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div>
 
-{
-  <span class="t-key">"name"</span>: <span class="t-str">"김동혁"</span>,
-  <span class="t-key">"focus"</span>: [<span class="t-str">"web hacking"</span>, <span class="t-str">"networking"</span>],
-  <span class="t-key">"competitions"</span>: <span class="t-num">4</span>
-}</code></pre>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ===== About ===== -->
-    <section id="about" class="section">
-      <canvas class="bg-viz" data-viz="fingerprint" aria-hidden="true"></canvas>
-      <div class="container">
-        <p class="prompt">$ cat about.txt</p>
-        <h2 class="section__title">About</h2>
-        <div class="about">
-          <div class="about__text">
-            <div class="about__term" aria-label="터미널">
-              <p class="about__term-login">Last login: <span data-last-login>Sat Dec 19 21:07:58</span> on ttys000</p>
-              <p><span class="about__term-host">donghyuk011@donghyuk011ui-MacBookPro</span> ~ % <span class="about__term-caret" aria-hidden="true"></span></p>
-            </div>
-          </div>
-          <!-- 사진을 넣고 싶다면: <img class="about__photo" src="assets/images/profile.jpg" alt="김동혁" /> -->
-          <div class="about__side">
-            <dl class="facts">
-              <div><dt>School</dt><dd>Sunrin Internet High School <span class="facts__meta">121st</span></dd></div>
-              <div><dt>Club</dt><dd>TeamLog <span class="facts__meta">14th</span></dd></div>
-              <div><dt>Field</dt><dd>웹 해킹, 네트워킹</dd></div>
-            </dl>
-            <ul class="contact__links">
-              <li>
-                <a href="#ctf">
-                  Competitions
-                  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Skills ===== -->
-    <section id="skills" class="section">
-      <div class="bg-log" data-theme="tools" aria-hidden="true"></div>
-      <div class="container">
-        <p class="prompt">$ ls skills/</p>
-        <h2 class="section__title">Skills</h2>
-        <div class="skills">
-          <div class="skills__group">
-            <h3>웹 해킹</h3>
-            <ul class="tags">
-              <li>SQL Injection</li>
-              <li>XSS</li>
-              <li>CSRF</li>
-              <li>SSRF</li>
-            </ul>
-          </div>
-          <div class="skills__group">
-            <h3>네트워킹</h3>
-            <ul class="tags">
-              <li>패킷 분석</li>
-              <li>라우팅</li>
-              <li>스위칭</li>
-              <li>서브넷팅</li>
-            </ul>
-          </div>
-          <div class="skills__group">
-            <h3>도구</h3>
-            <ul class="tags">
-              <li>Burp Suite</li>
-              <li>Wireshark</li>
-              <li>Linux</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Projects ===== -->
-    <section id="projects" class="section">
-      <canvas class="bg-viz" data-viz="gitgraph" aria-hidden="true"></canvas>
-      <div class="container">
-        <p class="prompt">$ ls projects/</p>
-        <h2 class="section__title">Projects</h2>
-        <div class="projects" id="project-list">
-          <!-- js/main.js 의 projects 배열로 렌더링됩니다 -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CTF ===== -->
-    <section id="ctf" class="section">
-      <canvas class="bg-viz" data-viz="scoreboard" aria-hidden="true"></canvas>
-      <div class="container">
-        <p class="prompt">$ cat competitions.log</p>
-        <h2 class="section__title">Competitions</h2>
-        <table class="log">
-          <thead>
-            <tr><th scope="col">No.</th><th scope="col">연도</th><th scope="col">대회</th><th scope="col">팀</th><th scope="col">결과</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="log__no">1</td><td class="log__year">2026</td>
-              <td class="log__name">JBU CTF 2026</td><td class="log__team">09김동혁</td>
-              <td class="log__result">참가</td>
-            </tr>
-            <tr>
-              <td class="log__no">2</td><td class="log__year">2026</td>
-              <td class="log__name">WhiteHat Contest CTF</td><td class="log__team">덜컹덜컹달려간다</td>
-              <td class="log__result">참가</td>
-            </tr>
-            <tr class="is-award">
-              <td class="log__no">3</td><td class="log__year">2026</td>
-              <td class="log__name">선린인터넷고 네트워킹캠프</td><td class="log__team">동혁이는민후둘이싫어요</td>
-              <td class="log__result">동상</td>
-            </tr>
-            <tr class="is-award">
-              <td class="log__no">4</td><td class="log__year">2026</td>
-              <td class="log__name">SCON 인프라 구축 대회</td><td class="log__team">김똥혁</td>
-              <td class="log__result">1위</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="training" class="section">
-      <div class="bg-log" data-theme="install" aria-hidden="true"></div>
-      <div class="container">
-        <p class="prompt">$ cat training.log</p>
-        <h2 class="section__title">Training</h2>
-        <table class="log">
-          <thead>
-            <tr><th scope="col">No.</th><th scope="col">연도</th><th scope="col">과정</th><th scope="col">기관</th><th scope="col">상태</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="log__no">1</td><td class="log__year">2026</td>
-              <td class="log__name">해킹 심화 (웹) 소수전공</td><td class="log__team">선린인터넷고등학교</td>
-              <td class="log__result">수료</td>
-            </tr>
-            <tr class="is-planned">
-              <td class="log__no">2</td><td class="log__year">2027</td>
-              <td class="log__name">AI 보안 분석 소수전공 5기</td><td class="log__team">선린인터넷고등학교</td>
-              <td class="log__result">예정</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ===== Contact ===== -->
-    <section id="contact" class="section">
-      <canvas class="bg-viz" data-viz="signal" aria-hidden="true"></canvas>
-      <div class="container contact">
-        <div>
-          <p class="prompt">$ cat contact.txt</p>
-          <h2 class="section__title">Contact</h2>
-          <div class="contact__term">
-            <p><span class="contact__term-sign">$</span> nc -v doxznv.xyz 443</p>
-            <p class="contact__term-out">Connection to doxznv.xyz 443 port [tcp/https] <span class="contact__term-ok">succeeded!</span></p>
-            <p><span class="about__term-caret" aria-hidden="true"></span></p>
-          </div>
-        </div>
-        <div class="contact__body">
-          <dl class="contact__ids">
-            <div>
-              <dt>Email</dt>
-              <dd><a href="mailto:gimd50236@gmail.com">gimd50236@gmail.com</a></dd>
-            </div>
-            <div>
-              <dt>Discord</dt>
-              <dd>
-                <button type="button" class="copy" data-copy="doxznv" aria-label="디스코드 아이디 doxznv 복사">
-                  doxznv<span class="copy__hint" aria-live="polite">복사</span>
-                </button>
-              </dd>
-            </div>
-            <div>
-              <dt>Instagram</dt>
-              <dd><a href="https://www.instagram.com/doxznv/" target="_blank" rel="noopener">@doxznv</a></dd>
-            </div>
-          </dl>
-
-          <ul class="contact__links">
-            <li>
-              <a href="https://velog.io/@dmxoo/posts" target="_blank" rel="noopener">
-                Blog
-                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/donghyuk011" target="_blank" rel="noopener">
-                GitHub
-                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/%EB%8F%99%ED%98%81-undefined-b05781455/" target="_blank" rel="noopener">
-                LinkedIn
-                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://bgp.beetree.cc/profile/doowhp" target="_blank" rel="noopener">
-                BeeGP
-                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p>© <span id="year"></span> 김동혁</p>
-      <a href="#hero" class="footer__top">cd ~ <span aria-hidden="true">↑</span></a>
+<section id="career">
+  <div class="career" id="track">
+    <div class="pin">
+      <canvas id="cv" role="img" aria-label="2027년 2층과 2026년 1층으로 된 원형 타워"></canvas>
+      <div class="wrap titlebox"><div class="title" id="title"><h2>대회와 경력</h2><p class="desc">스크롤하면 타워 안으로 들어갑니다.</p></div></div>
+      <div class="detail" id="card" aria-hidden="true"></div>
+      <div class="dots" id="dots"></div>
+      <ul class="sr" aria-label="대회와 경력 목록">
+    <li>2027 · AI 보안 분석 소수전공 5기 · 교육 · 선린인터넷고등학교 · 예정</li>
+    <li>2026 · SCON 인프라 구축 대회 · 대회 · 개인전 · 1위</li>
+    <li>2026 · 선린인터넷고 네트워킹캠프 · 대회 · 팀 동혁이는민후둘이싫어요 · 동상</li>
+    <li>2026 · WhiteHat Contest CTF · 대회 · 팀 덜컹덜컹달려간다 · 참가</li>
+    <li>2026 · JBU CTF 2026 · 대회 · 팀 09김동혁 · 참가</li>
+    <li>2026 · 해킹 심화 (웹) 소수전공 · 교육 · 선린인터넷고등학교 · 수료</li>
+      </ul>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script src="js/main.js?v=20261226a"></script>
-  <script src="js/bg-log.js?v=20261226a"></script>
-  <script src="js/bg-visuals.js?v=20261226a"></script>
+<section id="projects"><div class="wrap">
+  <h2>프로젝트</h2>
+  <article class="card project">
+    <h3>서버 실시간 모니터링 및 장애 발생 시 자동 복구 시스템</h3>
+    <p class="summary">서버 상태를 실시간으로 지켜보다가 장애가 발견되면, 장애 유형에 맞는 조치를 자동으로 실행해 해결하는 시스템을 구현했습니다. 사람이 알아채고 손대기를 기다리지 않고 복구가 시작되도록 만드는 것이 목표였습니다.</p>
+    <div class="sim">
+      <svg viewBox="0 0 400 260" role="img" aria-label="서버 지표를 Prometheus가 수집하고 Grafana가 보여주며, 장애가 감지되면 자동 복구가 서버를 되살리는 구조">
+        <path id="m1" d="M128 48H272"/>
+        <path id="m2" d="M330 76V184"/>
+        <path id="m3" d="M286 74L114 186"/>
+        <path id="m4" d="M70 184V76"/>
+        <text class="edge" x="200" y="38">지표 수집</text>
+        <text class="edge" x="362" y="134">시각화</text>
+        <text class="edge" x="222" y="152">장애 감지</text>
+        <text class="edge" x="42" y="134">복구</text>
+        <g class="node" id="n-server" transform="translate(70 48)"><rect x="-58" y="-28" width="116" height="56" rx="12"/><text y="-3">서버</text><text class="s" y="15">정상</text></g>
+        <g class="node" id="n-prom" transform="translate(330 48)"><rect x="-58" y="-28" width="116" height="56" rx="12"/><text y="-3">Prometheus</text><text class="s" y="15">수집</text></g>
+        <g class="node" id="n-graf" transform="translate(330 212)"><rect x="-58" y="-28" width="116" height="56" rx="12"/><text y="-3">Grafana</text><text class="s" y="15">대시보드</text></g>
+        <g class="node" id="n-fix" transform="translate(70 212)"><rect x="-58" y="-28" width="116" height="56" rx="12"/><text y="-3">자동 복구</text><text class="s" y="15">대기</text></g>
+        <g id="packets"></g>
+      </svg>
+      <div class="simbar"><button type="button" class="btn" id="break">장애 발생시키기</button><p id="simlog" aria-live="polite">서버가 정상 동작 중입니다.</p></div>
+      <p class="note">동작 흐름을 보여주는 시뮬레이션입니다.</p>
+    </div>
+    <ol class="flow">
+      <li><b>수집</b><span>Prometheus로 서버 지표를 실시간 수집</span></li>
+      <li><b>시각화</b><span>Grafana 대시보드로 서버 상태 확인</span></li>
+      <li><b>감지</b><span>장애 발생을 발견하고 유형을 구분</span></li>
+      <li><b>자동 복구</b><span>유형에 맞는 대처를 실행해 장애 해결</span></li>
+    </ol>
+    <ul class="stack" aria-label="사용 기술"><li>Prometheus</li><li>Grafana</li><li>자동화</li></ul>
+  </article>
+</div></section>
+
+<section id="writing"><div class="wrap">
+  <div class="head"><h2>학습 기록</h2><a href="https://velog.io/@dmxoo/posts" target="_blank" rel="noopener">전체 글 보기 ↗</a></div>
+  <div class="posts">
+    <a class="card post" href="https://velog.io/@dmxoo/WireGuard" target="_blank" rel="noopener"><small>network · 2026.11.23</small><h3>WireGuard</h3><p>VPN과 캡슐화, GRE와 IPsec의 차이를 정리했습니다.</p></a>
+    <a class="card post" href="https://velog.io/@dmxoo/SSH" target="_blank" rel="noopener"><small>server · 2026.11.13</small><h3>SSH</h3><p>SSH 포트를 바꾸는 실습과, 바뀌지 않던 원인을 기록했습니다.</p></a>
+    <a class="card post" href="https://velog.io/@dmxoo/NFTABLES" target="_blank" rel="noopener"><small>server · 2026.11.09</small><h3>NFTABLES</h3><p>리눅스 방화벽의 NAT, 포워딩, 필터링을 정리했습니다.</p></a>
+    <a class="card post" href="https://velog.io/@dmxoo/VPN" target="_blank" rel="noopener"><small>network · 2026.11.01</small><h3>VPN</h3><p>가상 터널로 사설망처럼 통신하는 원리를 정리했습니다.</p></a>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>기술</h2>
+  <div class="grid">
+    <div class="card"><h3>웹 해킹</h3><p>SQL Injection · XSS · CSRF · SSRF</p></div>
+    <div class="card"><h3>네트워킹</h3><p>패킷 분석 · 라우팅 · 스위칭 · 서브넷팅</p></div>
+    <div class="card"><h3>도구</h3><p>Burp Suite · Wireshark · Linux</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>연락</h2>
+  <nav class="outlinks" aria-label="외부 링크">
+    <a href="https://velog.io/@dmxoo/posts" target="_blank" rel="noopener">Blog<span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/donghyuk011" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span></a>
+    <a href="https://www.linkedin.com/in/%EB%8F%99%ED%98%81-undefined-b05781455/" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">↗</span></a>
+    <a href="https://bgp.beetree.cc/profile/doowhp" target="_blank" rel="noopener">BeeGP<span aria-hidden="true">↗</span></a>
+  </nav>
+  <p class="direct"><a href="mailto:gimd50236@gmail.com">gimd50236@gmail.com</a><a href="https://www.instagram.com/doxznv/" target="_blank" rel="noopener">Instagram @doxznv</a><span>Discord doxznv</span></p>
+</div></section>
+<footer>© 2026 김동혁</footer>
+
+<script>
+const items=[
+ [2027,'AI 보안 분석 소수전공 5기','교육 · 선린인터넷고등학교','예정'],
+ [2026,'SCON 인프라 구축 대회','대회 · 개인전','1위',1],
+ [2026,'선린인터넷고 네트워킹캠프','대회 · 팀 동혁이는민후둘이싫어요','동상',1],
+ [2026,'WhiteHat Contest CTF','대회 · 팀 덜컹덜컹달려간다','참가'],
+ [2026,'JBU CTF 2026','대회 · 팀 09김동혁','참가'],
+ [2026,'해킹 심화 (웹) 소수전공','교육 · 선린인터넷고등학교','수료']
+];
+const N=items.length,STEP=1.15,GAP=70,R=150,TOP=-60,SPLIT=35,BOT=(N-1)*GAP+60;
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),track=document.getElementById('track'),
+      card=document.getElementById('card'),dots=document.getElementById('dots');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// scroll units: 0..1 dives from the overview into the tower, then 1..N walks the records
+let target=0,u=0,p=0,active=-1,W=0,H=0,k=1,focusY=0,panX=0,panY=0,hits=[];
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>v*v*(3-2*v),mix=(a,b,t)=>a+(b-a)*t;
+
+const range=()=>track.offsetHeight-track.firstElementChild.offsetHeight;
+function goTo(i){
+  const y=scrollY+track.getBoundingClientRect().top-56+range()*(i+1)/N;
+  scrollTo({top:y,behavior:calm?'auto':'smooth'});
+}
+items.forEach((it,i)=>{
+  const b=document.createElement('button');b.setAttribute('aria-label',it[1]);b.onclick=()=>goTo(i);dots.append(b);
+});
+function onScroll(){target=clamp((56-track.getBoundingClientRect().top)/range())*N}
+function resize(){
+  const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
+  W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+}
+// angle 0 faces the viewer; the view is tilted so rings read as ellipses
+function raw(a,y,r){
+  const x=Math.sin(a)*r,z=Math.cos(a)*r,f=900/(900-z);
+  return {x:x*f*k,y:(y-focusY+z*.3)*f*k,z};
+}
+function proj(a,y,r=R){const q=raw(a,y,r);return {x:q.x+panX,y:q.y+panY,z:q.z}}
+function camera(){
+  const e=ease(clamp(u)),narrow=W<=900,frac=p-Math.floor(p);
+  const fit=Math.min(W/420,(H-200)/(BOT-TOP+110));
+  const near=narrow?W/300:Math.min(W/520,H/300);
+  const breathe=1-(calm?0:.22*Math.sin(Math.PI*frac));
+  k=mix(fit,near*breathe,e);
+  focusY=mix((TOP+BOT)/2,p*GAP,e);
+  // slide the camera so the focused record lands on the anchor point
+  const here=raw(.45,p*GAP,R+4);
+  panX=mix(W/2,W*(narrow?.5:.38)-here.x,e);
+  panY=mix(H/2+50,H*(narrow?.34:.5)-here.y,e);
+}
+function line(pts,front,back,width){
+  for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],b=pts[i];
+    g.strokeStyle=(a.z+b.z)>0?front:back;g.lineWidth=width;
+    g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+  }
+}
+const ring=(y,r)=>Array.from({length:97},(_,i)=>proj(i/96*Math.PI*2,y,r));
+function draw(){
+  g.clearRect(0,0,W,H);
+  const rot=.45-p*STEP,cur=Math.round(p),upper=items[cur][0]==2027;
+  for(const [y0,y1,on] of [[TOP,SPLIT,upper],[SPLIT,BOT,!upper]]){
+    const c=on?'124,140,255':'255,255,255';
+    for(let y=y0;y<y1-1;y+=(y1-y0)/Math.max(1,Math.round((y1-y0)/48)))
+      line(ring(y),`rgba(${c},${on?.22:.1})`,`rgba(${c},.05)`,1);
+    line(ring(y0),`rgba(${c},${on?.9:.35})`,`rgba(${c},.18)`,1.5);
+    line(ring(y1),`rgba(${c},${on?.9:.35})`,`rgba(${c},.18)`,1.5);
+    for(let j=0;j<16;j++){
+      const a=j/16*Math.PI*2+rot;
+      line([proj(a,y0),proj(a,y1)],`rgba(${c},${on?.18:.09})`,`rgba(${c},.04)`,1);
+    }
+  }
+  const helix=[];
+  for(let t=0;t<=(N-1)+1e-6;t+=.04)helix.push(proj(t*STEP+rot,t*GAP,R+4));
+  line(helix,'rgba(255,255,255,.55)','rgba(255,255,255,.14)',1.5);
+  hits=[];
+  const grow=1+ease(clamp(u))*.5;
+  items.map((it,i)=>({i,q:proj(i*STEP+rot,i*GAP,R+4)})).sort((a,b)=>a.q.z-b.q.z).forEach(({i,q})=>{
+    const on=i==cur,behind=q.z<0;
+    if(on){
+      const gr=g.createRadialGradient(q.x,q.y,0,q.x,q.y,46*grow);
+      gr.addColorStop(0,'rgba(124,140,255,.8)');gr.addColorStop(1,'rgba(124,140,255,0)');
+      g.fillStyle=gr;g.beginPath();g.arc(q.x,q.y,46*grow,0,7);g.fill();
+    }
+    g.globalAlpha=behind&&!on?.3:1;
+    g.fillStyle=on?'#fff':'#08090a';g.strokeStyle='#fff';g.lineWidth=2;
+    g.beginPath();g.arc(q.x,q.y,(on?8:5)*grow,0,7);g.fill();g.stroke();
+    g.globalAlpha=1;
+    hits.push({i,x:q.x,y:q.y});
+  });
+  g.font='600 13px -apple-system,sans-serif';g.textAlign='left';
+  for(const [y,t,on] of [[(TOP+SPLIT)/2,'2F · 2027',upper],[SPLIT+40,'1F · 2026',!upper]]){
+    g.fillStyle=on?'#a9b4ff':'#8a8f98';
+    const ly=panY+(y-focusY)*k;
+    if(ly>100)g.fillText(t,Math.max(16,panX-R*k*1.15-72),ly);
+  }
+}
+// the record text sits next to the focused point, joined to it by a short line
+function placeDetail(){
+  const narrow=W<=900,cur=Math.round(p),rot=.45-p*STEP;
+  const q=proj(cur*STEP+rot,cur*GAP,R+4);
+  const show=clamp((u-.6)/.4)*clamp((.5-Math.abs(p-cur))*4);
+  const x=narrow?20:Math.min(W*.38+96,W-460),y=narrow?H*.34+84:H*.5-card.offsetHeight/2;
+  card.style.left=x+'px';card.style.top=y+'px';card.style.opacity=show;
+  if(!show)return;
+  g.strokeStyle=`rgba(124,140,255,${show})`;g.lineWidth=1.5;g.beginPath();
+  if(narrow){g.moveTo(q.x,q.y+18);g.lineTo(q.x,y-10)}
+  else{g.moveTo(q.x+20,q.y);g.lineTo(x-16,q.y)}
+  g.stroke();
+}
+const title=document.getElementById('title'),desc=title.querySelector('.desc');
+function moveTitle(){
+  const t=ease(clamp(u));
+  dots.style.opacity=t;dots.style.visibility=t<.05?'hidden':'';
+  title.style.transform=`translateY(${-16*t}px) scale(${1-t*.45})`;
+  desc.style.opacity=Math.max(0,1-t*2.5);
+}
+const GLYPH='0123456789ABCDEF#$%&*<>/';
+function decrypt(el,ms){
+  if(calm)return;
+  const text=el.dataset.text||(el.dataset.text=el.textContent),chars=[...text],run=(el.run||0)+1,t0=performance.now();
+  el.run=run;
+  el.style.minHeight=el.offsetHeight+'px';
+  const esc=c=>c.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  (function frame(now){
+    if(el.run!==run)return;
+    const k=Math.max(0,(now-t0)/ms);
+    if(k>=1){el.textContent=text;el.style.minHeight='';return}
+    const shown=Math.floor(k*chars.length),seed=Math.floor(now/55);
+    const rest=chars.slice(shown).map((c,i)=>c===' '?' ':GLYPH[(seed+(i+shown)*7)%GLYPH.length]).join('');
+    el.innerHTML=`<span class="sr">${esc(text)}</span><span aria-hidden="true">${esc(chars.slice(0,shown).join(''))}<span class="enc">${esc(rest)}</span></span>`;
+    requestAnimationFrame(frame);
+  })(t0);
+}
+function setActive(i){
+  if(i==active)return;active=i;
+  const [year,name,sub,result,win]=items[i];
+  card.innerHTML=`<div class="floor-label">${year==2027?'2F':'1F'} · ${year}</div><h3>${name}</h3><p>${sub}</p><span class="tag${win?' win':''}">${result}</span>`;
+  [...dots.children].forEach((b,j)=>b.setAttribute('aria-current',j==i));
+  decrypt(card.querySelector('h3'),500);
+}
+function tick(){
+  u+=(target-u)*(calm?1:.14);
+  if(Math.abs(target-u)<.001)u=target;
+  p=Math.min(N-1,Math.max(0,u-1));
+  if(u>.6)setActive(Math.round(p));
+  const box=track.getBoundingClientRect();
+  if(box.bottom>0&&box.top<innerHeight){camera();draw();placeDetail();moveTitle()}
+  requestAnimationFrame(tick);
+}
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const h=hits.find(h=>Math.hypot(h.x-x,h.y-y)<18);if(h)goTo(h.i);
+});
+addEventListener('scroll',onScroll,{passive:true});
+new ResizeObserver(()=>{resize();onScroll()}).observe(cv);
+resize();onScroll();tick();
+
+// project diagram: metrics flow all the time, the button plays one failure and recovery
+(function(){
+  const sim=document.querySelector('.sim'),layer=document.getElementById('packets'),
+        btn=document.getElementById('break'),log=document.getElementById('simlog'),
+        steps=[...document.querySelectorAll('.flow li')];
+  const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  let visible=false,busy=false;
+  new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(sim);
+  function send(id,color,ms){
+    if(calm)return sleep(ms);
+    const path=$(id),len=path.getTotalLength(),dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('r',5);dot.setAttribute('fill',color);layer.append(dot);
+    return new Promise(done=>{
+      const t0=performance.now();
+      (function frame(now){
+        const k=Math.min(1,Math.max(0,(now-t0)/ms)),q=path.getPointAtLength(len*k);
+        dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);
+        if(k<1)requestAnimationFrame(frame);else{dot.remove();done()}
+      })(t0);
+    });
+  }
+  function set(key,state,sub){
+    const n=$('n-'+key);n.setAttribute('class','node '+state);
+    if(sub)n.querySelector('.s').textContent=sub;
+  }
+  function say(text,step){log.textContent=text;steps.forEach((li,i)=>li.classList.toggle('now',i===step))}
+  setInterval(()=>{if(visible&&!busy&&!calm&&!document.hidden){send('m1','#7c8cff',900).then(()=>{if(!busy)send('m2','#7c8cff',700)})}},1600);
+  btn.onclick=async()=>{
+    busy=true;btn.disabled=true;layer.textContent='';
+    set('server','bad','장애');say('서버에서 장애가 발생했습니다.',-1);await sleep(900);
+    say('Prometheus가 이상 지표를 수집합니다.',0);await send('m1','#ff6b6b',900);set('prom','on');
+    say('Grafana 대시보드에 상태가 표시됩니다.',1);await send('m2','#ff6b6b',700);set('graf','on');
+    say('장애를 감지하고 유형을 구분합니다.',2);await send('m3','#ff6b6b',1000);set('fix','on','조치 중');await sleep(700);
+    say('유형에 맞는 조치를 실행합니다.',3);await send('m4','#4ade80',900);
+    set('server','good','복구됨');set('fix','good','완료');say('서버가 복구되었습니다.',3);await sleep(1800);
+    set('server','','정상');set('prom','');set('graf','');set('fix','','대기');say('서버가 정상 동작 중입니다.',-1);
+    busy=false;btn.disabled=false;
+  };
+})();
+</script>
+<noscript><style>.career{height:auto}.pin{position:static;height:auto}.pin canvas,.dots,.detail{display:none}.titlebox{height:auto}.title{position:static}.pin .sr{position:static;width:auto;height:auto;clip-path:none;white-space:normal;list-style:none;padding:0 24px 48px;max-width:1040px;margin:0 auto}</style></noscript>
 </body>
 </html>
