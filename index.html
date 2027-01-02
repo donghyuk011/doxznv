@@ -23,7 +23,7 @@ header nav a:hover{color:var(--text)}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 55% at 50% 35%,rgba(124,140,255,.18),transparent 70%);pointer-events:none}
 .hero>*{position:relative}
 .eyebrow{color:var(--sub);font-size:14px}
-h1{font-size:clamp(80px,19vw,168px);letter-spacing:-.05em;line-height:1.1;margin:12px 0;background:linear-gradient(#fff 62%,#b9bfd1);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(80px,19vw,168px);letter-spacing:-.05em;line-height:1.1;margin:12px 0;color:#f2ead9}
 .btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);border-radius:99px;padding:10px 22px;font-size:14px;background:var(--panel)}
 .btn.p{background:var(--text);color:#000;border-color:var(--text)}
@@ -84,7 +84,7 @@ footer{padding:32px 0;color:var(--sub);font-size:13px;text-align:center}
 .direct{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:40px;font-size:14px;color:var(--sub)}
 .direct a:hover{color:var(--text)}
 .place{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--sub);font-size:15px;margin:-16px 0 8px}
-.club{font-size:15px;color:var(--sub);margin-bottom:32px}
+.club{font-size:15px;color:var(--sub);margin-bottom:0}
 .club a:hover{color:var(--text)}
 .place svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sim{margin-top:32px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:20px}
@@ -136,7 +136,7 @@ footer{padding:32px 0;color:var(--sub);font-size:13px;text-align:center}
 .major span{display:inline-block;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:500;letter-spacing:.04em;color:#c9cdd8;
  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-h1{filter:drop-shadow(0 6px 36px rgba(124,140,255,.35))}
+h1{filter:drop-shadow(0 6px 36px rgba(242,234,217,.28))}
 .skip{position:absolute;right:max(20px,calc((100vw - 1120px)/2));bottom:18px;z-index:3;font-size:13px;color:var(--text);padding:9px 16px;border-radius:99px;
  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .skip:hover{background:rgba(124,140,255,.22)}
@@ -165,21 +165,47 @@ h1{filter:drop-shadow(0 6px 36px rgba(124,140,255,.35))}
 .hero>*:nth-child(9){animation-delay:1.79s}
 .hero>*:nth-child(10){animation-delay:1.87s}
 @media(prefers-reduced-motion:reduce){.intro{display:none}.hero>*,.hero:before{animation:none}}
+.hero>.log{position:absolute;top:50%;translate:0 -50%;width:200px;height:264px;margin:0;overflow:hidden;font:11px/24px ui-monospace,Menlo,monospace;color:#565b66;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.hero>.log.left{left:24px;text-align:left}
+.hero>.log.right{right:24px;text-align:right}
+@media(max-width:940px){.hero>.log{display:none}}
+.who{font-size:clamp(18px,2.4vw,22px);color:var(--sub);margin:16px 0 40px}
+.focus{display:flex;justify-content:center;align-items:center;gap:20px;font-size:17px;letter-spacing:.02em}
+.focus i{width:4px;height:4px;border-radius:50%;background:var(--sub)}
+.where{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 48px;margin-top:72px;font-size:14px;color:var(--sub)}
+.where a{display:inline-flex;align-items:center;gap:8px}
+.where img{display:block;border-radius:4px}
+.who a:hover,.where a:hover{color:var(--text)}
+.orgs{list-style:none;margin-top:32px}
+.orgs li{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:28px 0;border-top:1px solid var(--line)}
+.orgs li:last-child{border-bottom:1px solid var(--line)}
+.orgs b{font-size:clamp(20px,3vw,28px);font-weight:600}
+.orgs img{border-radius:6px}
+.orgs li>span{color:var(--sub);font-size:16px;text-align:right;margin-left:auto}
+.orgs b{display:inline-flex;align-items:center;gap:16px}
+.logo{display:grid;place-items:center;width:44px;height:44px;flex:none}
+.logo.school{background:#fff;border-radius:50%}
+.role small{display:block;font-size:13px;color:#7ee2b0}
+.orgs li{flex-wrap:nowrap}
+.orgs li>span{flex:none}
+@media(max-width:600px){.orgs b{font-size:18px;gap:12px}}
+.hero h1{color:transparent;background:linear-gradient(165deg,rgba(255,255,255,.96) 10%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.4) 58%,rgba(255,255,255,.64) 80%,rgba(255,255,255,.92) 96%);-webkit-background-clip:text;background-clip:text;width:fit-content;margin-inline:auto;padding:0 .08em;filter:drop-shadow(0 12px 28px rgba(0,0,0,.5)) drop-shadow(0 0 36px rgba(124,140,255,.4))}
+.hero:before{background:radial-gradient(17% 15% at 41% 40%,rgba(124,140,255,.75),transparent 70%),radial-gradient(15% 13% at 60% 45%,rgba(90,210,255,.55),transparent 70%),radial-gradient(11% 11% at 52% 35%,rgba(200,140,255,.5),transparent 70%),radial-gradient(50% 55% at 50% 35%,rgba(124,140,255,.18),transparent 70%)}
 </style>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><i></i><i></i><i></i></div>
-<header><div class="wrap"><b>김동혁</b><nav><a href="#career">경력</a><a href="#projects">프로젝트</a><a href="#writing">기록</a><a href="#skills">기술</a><a href="#contact">연락</a></nav></div></header>
+<header><div class="wrap"><b>김동혁</b><nav><a href="#career">경력</a><a href="#projects">프로젝트</a><a href="#org">소속</a><a href="#writing">기록</a><a href="#skills">기술</a><a href="#contact">연락</a></nav></div></header>
 
 <div class="hero wrap">
+  <pre class="log left" aria-hidden="true"></pre>
+  <pre class="log right" aria-hidden="true"></pre>
   <div class="eyebrow">Sunrin Internet High School, 121st</div>
   <p class="major"><span>Computer Security</span></p>
   <h1>김동혁</h1>
-  <p class="handle"><a href="https://www.instagram.com/doxznv/" target="_blank" rel="noopener">@doxznv</a></p>
-  <ul class="fields" aria-label="분야"><li>Web Hacking</li><li>Networking</li></ul>
-  <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17s-6-5.2-6-9.5a6 6 0 0 1 12 0C18 11.800 12 17 12 17z"/><circle cx="12" cy="7.5" r="2.2"/><path d="M7 17.5c-2.400.5-4 1.300-4 2.300C3 21 7 22 12 22s9-1 9-2.2c0-1-1.600-1.800-4-2.300"/></svg>Seoul, KR</p>
-  <p class="club"><a href="https://teamlog.kr/" target="_blank" rel="noopener">TeamLog 14th ↗</a></p>
-  <div class="btns"><a class="btn p" href="#career">경력 보기</a><a class="btn" href="https://github.com/donghyuk011" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <p class="who"><a href="https://www.instagram.com/doxznv/" target="_blank" rel="noopener">@doxznv</a></p>
+  <p class="focus">Web Hacking<i></i>Networking</p>
+  <p class="where"><a href="https://teamlog.kr/" target="_blank" rel="noopener"><img src="assets/teamlog.png" alt="" width="20" height="20">TeamLog ↗</a></p>
 </div>
 
 <section id="career">
@@ -234,6 +260,14 @@ h1{filter:drop-shadow(0 6px 36px rgba(124,140,255,.35))}
     </ol>
     <ul class="stack" aria-label="사용 기술"><li>Prometheus</li><li>Grafana</li><li>자동화</li></ul>
   </article>
+</div></section>
+
+<section id="org"><div class="wrap">
+  <h2>소속</h2>
+  <ul class="orgs">
+    <li><b><span class="logo school"><img src="assets/sunrin.png" alt="" width="36" height="36"></span>선린인터넷고등학교 정보보호과</b><span>121기</span></li>
+    <li><b><span class="logo"><img src="assets/teamlog.png" alt="" width="32" height="32"></span>TeamLog</b><span class="role">14기<small>부장</small></span></li>
+  </ul>
 </div></section>
 
 <section id="writing"><div class="wrap">
@@ -713,5 +747,10 @@ resize();onScroll();tick();
 })();
 </script>
 <noscript><style>.career{height:auto}.pin{position:static;height:auto}.pin canvas,.dots,.detail{display:none}.titlebox{height:auto}.title{position:static}.pin .sr{position:static;width:auto;height:auto;clip-path:none;white-space:normal;list-style:none;padding:0 24px 48px;max-width:1040px;margin:0 auto}</style></noscript>
+<script>
+(()=>{const sets={left:['SYN  10.0.0.21:443','ACK  10.0.0.1','GET /whoami  200','TLS  ClientHello','DNS  A doxznv.xyz','HTTP/1.1 301'],right:['OSPF hello  area 0','ARP  who-has 10.0.0.1','ICMP echo reply','VLAN 10  trunk up','Gi0/1  link up','DHCP  ACK']};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(const[side,list]of Object.entries(sets)){const el=document.querySelector('.log.'+side);let i=0;const lines=[];const push=()=>{lines.push(list[i++%list.length]);if(lines.length>11)lines.shift();el.textContent=lines.join('\n')};for(let n=0;n<11;n++)push();if(!calm)setInterval(push,side==='left'?1600:2100)}})();
+</script>
 </body>
 </html>
