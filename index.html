@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>김동혁 (@doxznv) — Portfolio</title>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>김동혁 @doxznv</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
 <meta name="description" content="김동혁의 포트폴리오. Web Hacking, Networking.">
 <style>
 :root{--bg:#08090a;--panel:#0f1113;--line:rgba(255,255,255,.08);--text:#f4f5f6;--sub:#8a8f98;--accent:#7c8cff}
@@ -23,7 +23,7 @@ header nav a:hover{color:var(--text)}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 55% at 50% 35%,rgba(124,140,255,.18),transparent 70%);pointer-events:none}
 .hero>*{position:relative}
 .eyebrow{color:var(--sub);font-size:14px}
-h1{font-size:clamp(56px,12vw,112px);letter-spacing:-.05em;line-height:1.1;margin:12px 0;background:linear-gradient(#fff 40%,#8d93a5);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(80px,19vw,168px);letter-spacing:-.05em;line-height:1.1;margin:12px 0;background:linear-gradient(#fff 62%,#b9bfd1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);border-radius:99px;padding:10px 22px;font-size:14px;background:var(--panel)}
 .btn.p{background:var(--text);color:#000;border-color:var(--text)}
@@ -37,7 +37,6 @@ section{scroll-margin-top:56px}
 .pin{position:sticky;top:56px;height:calc(100vh - 56px);overflow:hidden}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
 .titlebox{position:relative;height:0;pointer-events:none}
-.title .desc{color:var(--sub);margin-top:8px}
 .title{position:absolute;left:24px;top:32px;transform-origin:0 0;white-space:nowrap}
 .detail{position:absolute;width:min(440px,calc(100% - 40px));pointer-events:none;opacity:0;text-shadow:0 0 12px #08090a,0 0 24px #08090a,0 0 40px #08090a}
 .floor-label{color:var(--accent);font-size:14px;font-weight:600}
@@ -133,13 +132,48 @@ footer{padding:32px 0;color:var(--sub);font-size:13px;text-align:center}
 .zoom button:disabled{opacity:.35;cursor:default}
 .maphint{font-size:12px;color:var(--sub);margin-top:10px}
 @media(max-width:600px){.map svg{height:380px}}
+.major{margin:14px 0 0}
+.major span{display:inline-block;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:500;letter-spacing:.04em;color:#c9cdd8;
+ background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+h1{filter:drop-shadow(0 6px 36px rgba(124,140,255,.35))}
+.skip{position:absolute;right:max(20px,calc((100vw - 1120px)/2));bottom:18px;z-index:3;font-size:13px;color:var(--text);padding:9px 16px;border-radius:99px;
+ background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.skip:hover{background:rgba(124,140,255,.22)}
+@media(max-width:820px){.skip{top:14px;bottom:auto;right:16px}}
+/* opening: the violet of the hero glow spreads from the centre, then the intro rises in */
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--bg);pointer-events:none;animation:introOut .65s ease 1.15s forwards}
+.intro i{position:absolute;left:50%;top:38%;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(0)}
+.intro i:first-child{width:130vmax;height:130vmax;background:radial-gradient(circle,rgba(124,140,255,.55),rgba(124,140,255,.16) 28%,transparent 62%);animation:introGlow 1.6s cubic-bezier(.2,.7,.2,1) .05s forwards}
+.intro i+i{width:70vmax;height:70vmax;border:1px solid rgba(124,140,255,.7);box-shadow:0 0 28px rgba(124,140,255,.35),inset 0 0 28px rgba(124,140,255,.25);animation:introRing 1.3s cubic-bezier(.2,.6,.3,1) .15s forwards}
+.intro i+i+i{animation-delay:.42s}
+@keyframes introGlow{35%{opacity:1}to{opacity:.55;transform:translate(-50%,-50%) scale(1)}}
+@keyframes introRing{20%{opacity:1}to{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes bloom{from{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.25)}}
+.hero>*{animation:rise .75s cubic-bezier(.2,.7,.2,1) both}
+.hero:before{animation:bloom 1.7s ease 1.05s both}
+.hero>*:nth-child(1){animation-delay:1.15s}
+.hero>*:nth-child(2){animation-delay:1.23s}
+.hero>*:nth-child(3){animation-delay:1.31s}
+.hero>*:nth-child(4){animation-delay:1.39s}
+.hero>*:nth-child(5){animation-delay:1.47s}
+.hero>*:nth-child(6){animation-delay:1.55s}
+.hero>*:nth-child(7){animation-delay:1.63s}
+.hero>*:nth-child(8){animation-delay:1.71s}
+.hero>*:nth-child(9){animation-delay:1.79s}
+.hero>*:nth-child(10){animation-delay:1.87s}
+@media(prefers-reduced-motion:reduce){.intro{display:none}.hero>*,.hero:before{animation:none}}
 </style>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><div class="wrap"><b>김동혁</b><nav><a href="#career">경력</a><a href="#projects">프로젝트</a><a href="#writing">기록</a><a href="#skills">기술</a><a href="#contact">연락</a></nav></div></header>
 
 <div class="hero wrap">
-  <div class="eyebrow">선린인터넷고등학교 정보보호과 121기</div>
+  <div class="eyebrow">Sunrin Internet High School, 121st</div>
+  <p class="major"><span>Computer Security</span></p>
   <h1>김동혁</h1>
   <p class="handle"><a href="https://www.instagram.com/doxznv/" target="_blank" rel="noopener">@doxznv</a></p>
   <ul class="fields" aria-label="분야"><li>Web Hacking</li><li>Networking</li></ul>
@@ -152,7 +186,8 @@ footer{padding:32px 0;color:var(--sub);font-size:13px;text-align:center}
   <div class="career" id="track">
     <div class="pin">
       <canvas id="cv" role="img" aria-label="2027년 2층과 2026년 1층으로 된 원형 타워"></canvas>
-      <div class="wrap titlebox"><div class="title" id="title"><h2>대회와 경력</h2><p class="desc">스크롤하면 타워 안으로 들어갑니다.</p></div></div>
+      <div class="wrap titlebox"><div class="title" id="title"><h2>대회와 경력</h2></div></div>
+      <a class="skip" id="skip" href="#projects">프로젝트로 건너뛰기 ↓</a>
       <div class="detail" id="card" aria-hidden="true"></div>
       <div class="dots" id="dots"></div>
       <ul class="sr" aria-label="대회와 경력 목록">
@@ -345,12 +380,11 @@ function placeDetail(){
   else{g.moveTo(q.x+20,q.y);g.lineTo(x-16,q.y)}
   g.stroke();
 }
-const title=document.getElementById('title'),desc=title.querySelector('.desc');
+const title=document.getElementById('title');
 function moveTitle(){
   const t=ease(clamp(u));
   dots.style.opacity=t;dots.style.visibility=t<.05?'hidden':'';
   title.style.transform=`translateY(${-16*t}px) scale(${1-t*.45})`;
-  desc.style.opacity=Math.max(0,1-t*2.5);
 }
 const GLYPH='0123456789ABCDEF#$%&*<>/';
 function decrypt(el,ms){
@@ -588,6 +622,94 @@ resize();onScroll();tick();
   },1800);
   place();
   new ResizeObserver(fit).observe(svg);
+})();
+
+// the tower catches on every record: one wheel flick or swipe moves exactly one step
+(function(){
+  const top0=()=>scrollY+track.getBoundingClientRect().top-56;
+  let busy=false,locked=false,free=false,stepped=0,lastWheel=0,lastDir=0,peak=0,low=0;
+  function glide(to){
+    const from=scrollY,t0=performance.now(),ms=calm?1:360;
+    busy=locked=true;stepped=t0;
+    (function frame(now){
+      const t=Math.min(1,Math.max(0,(now-t0)/ms)),e=1-Math.pow(1-t,3);
+      scrollTo({top:from+(to-from)*e,behavior:'instant'});
+      if(t<1)requestAnimationFrame(frame);else busy=false;
+    })(t0);
+  }
+  // where this movement should stop, or null to let the page scroll normally.
+  // Entering the tower is free; inside it every step catches; leaving downward lands on the next section.
+  function stopFor(dir){
+    const a=top0(),len=range(),b=a+len,step=len/N,y=scrollY;
+    if(y<a-2||y>b+2)return null;
+    const i=(y-a)/step,next=dir>0?Math.floor(i+.05)+1:Math.ceil(i-.05)-1;
+    if(next>N)return document.getElementById('projects').getBoundingClientRect().top+scrollY-56;
+    return next<0?null:a+next*step;
+  }
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    const delta=e.deltaY*(e.deltaMode===1?16:1),size=Math.abs(delta),dir=Math.sign(delta),now=e.timeStamp;
+    // a new flick = a pause, a turn around, or speeding up again after the momentum had died down
+    const fresh=now-lastWheel>160||dir!==lastDir||(now-stepped>300&&low<peak*.5&&size>low*2+12);
+    lastWheel=now;lastDir=dir;
+    if(fresh){free=false;peak=low=size}else if(size>peak)peak=low=size;else low=Math.min(low,size);
+    if(locked&&!busy&&fresh)locked=false;
+    if(locked){e.preventDefault();return}
+    const a=top0(),b=a+range(),step=range()/N,y=scrollY;
+    // far from the tower the page scrolls natively
+    if(y<a-innerHeight*1.5||y>b+innerHeight*1.5)return;
+    if(!free){
+      const to=stopFor(dir);
+      if(to!==null){e.preventDefault();glide(to);return}
+      free=true;
+    }
+    // free movement into the tower: no catch at the edge, but it can never run past the first record
+    e.preventDefault();
+    let to=y+delta;
+    const edge=dir>0&&y<a+step&&to>=a+step?a+step:dir<0&&y>b&&to<=b?b:null;
+    if(edge!==null){to=edge;free=false;locked=true;stepped=now}
+    scrollTo({top:to,behavior:'instant'});
+  },{passive:false});
+
+  // the same limit for a finger fling that started outside the tower
+  let from=null;
+  addEventListener('touchstart',e=>{
+    const a=top0(),y=scrollY;
+    from=e.target.closest('a,button,header,#map')?null:y<a-2?'above':y>a+range()+2?'below':null;
+  },{passive:true});
+  addEventListener('scroll',()=>{
+    if(!from)return;
+    const a=top0(),edge=from==='above'?a+range()/N:a+range();
+    if(from==='above'?scrollY>edge:scrollY<edge){from=null;scrollTo({top:edge,behavior:'instant'})}
+  },{passive:true});
+  addEventListener('click',()=>from=null,true);
+
+  let startY=0,mode=null;
+  addEventListener('touchstart',e=>{startY=e.touches[0].clientY;mode=e.touches.length>1?'free':null},{passive:true});
+  addEventListener('touchmove',e=>{
+    if(mode==='free'||e.touches.length>1||e.target.closest('#map,header'))return;
+    const dy=startY-e.touches[0].clientY;
+    if(mode===null){
+      const a=top0(),y=scrollY;
+      // only take over while the tower is pinned and there is another step in that direction
+      mode=y>=a-2&&y<=a+range()+2&&dy&&stopFor(Math.sign(dy))!==null?'step':'free';
+      if(mode==='free')return;
+    }
+    if(e.cancelable)e.preventDefault();
+    if(mode==='step'&&Math.abs(dy)>28&&!busy){const to=stopFor(Math.sign(dy));if(to!==null)glide(to);mode='done'}
+  },{passive:false});
+})();
+
+// the skip button follows the direction of travel: down to the projects, or back up to the top
+(function(){
+  const skip=document.getElementById('skip');let last=scrollY,up=false;
+  addEventListener('scroll',()=>{
+    const y=scrollY,d=y-last;last=y;
+    if(Math.abs(d)<2||d<0===up)return;
+    up=d<0;
+    skip.textContent=up?'처음으로 올라가기 ↑':'프로젝트로 건너뛰기 ↓';
+    skip.setAttribute('href',up?'#top':'#projects');
+  },{passive:true});
 })();
 </script>
 <noscript><style>.career{height:auto}.pin{position:static;height:auto}.pin canvas,.dots,.detail{display:none}.titlebox{height:auto}.title{position:static}.pin .sr{position:static;width:auto;height:auto;clip-path:none;white-space:normal;list-style:none;padding:0 24px 48px;max-width:1040px;margin:0 auto}</style></noscript>
